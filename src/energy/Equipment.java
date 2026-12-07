@@ -48,3 +48,19 @@ public class Equipment {
 		this.id = id.trim();
 		return true;
 	}
+
+	public boolean setName(String name) {
+		if (name == null || name.trim().isEmpty()) {
+			return false;
+		}
+		this.name = name.trim();
+		return true;
+	}
+
+	public boolean setType(EquipmentType type) {
+		if (type == null) {
+			return false;
+		}
+		this.type = type;
+		return true;
+	}
