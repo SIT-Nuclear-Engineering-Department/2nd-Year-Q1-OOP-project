@@ -1,0 +1,18 @@
+package energy;
+
+/**
+ * One equipment record: ID, name, type, power rating, quantity, daily hours and usage factor.
+ * The setters return false and keep the old value when the new value is invalid.
+ */
+public class Equipment {
+	private String id;
+	private String name;
+	private EquipmentType type;
+	private double powerRating; // watts, for one unit
+	private int quantity;
+	private double hoursPerDay;
+	private double usageFactor = 100; // percent of the rated power really used
+
+	public String getId() {
+		return id;
+	}
