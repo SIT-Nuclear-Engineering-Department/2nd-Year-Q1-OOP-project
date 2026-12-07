@@ -1,0 +1,6 @@
+bin/
+.DS_Store
+lab-data.txt
+lab-data.txt.tmp
+lab-data.txt.bak
+energy-report.csv
