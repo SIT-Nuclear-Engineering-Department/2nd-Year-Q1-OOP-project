@@ -12,3 +12,26 @@ public class EquipmentType {
 	public double getDefaultPower() {
 		return defaultPower;
 	}
+
+	public boolean setName(String name) {
+		if (name == null || name.trim().isEmpty()) {
+			return false;
+		}
+		this.name = name.trim();
+		return true;
+	}
+
+	public boolean setDefaultPower(double defaultPower) {
+		if (!(defaultPower > 0 && defaultPower <= 100000)) {
+			return false;
+		}
+		this.defaultPower = defaultPower;
+		return true;
+	}
+
+	/** Used by the drop-down list in the window. */
+	@Override
+	public String toString() {
+		return name;
+	}
+}
