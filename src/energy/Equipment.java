@@ -16,3 +16,19 @@ public class Equipment {
 	public String getId() {
 		return id;
 	}
+
+	public String getName() {
+		return name;
+	}
+
+	public EquipmentType getType() {
+		return type;
+	}
+
+	public double getPowerRating() {
+		return powerRating;
+	}
+
+	public int getQuantity() {
+		return quantity;
+	}
