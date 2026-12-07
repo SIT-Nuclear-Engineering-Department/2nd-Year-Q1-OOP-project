@@ -32,3 +32,19 @@ public class Equipment {
 	public int getQuantity() {
 		return quantity;
 	}
+
+	public double getHoursPerDay() {
+		return hoursPerDay;
+	}
+
+	public double getUsageFactor() {
+		return usageFactor;
+	}
+
+	public boolean setId(String id) {
+		if (id == null || id.trim().isEmpty()) {
+			return false;
+		}
+		this.id = id.trim();
+		return true;
+	}
