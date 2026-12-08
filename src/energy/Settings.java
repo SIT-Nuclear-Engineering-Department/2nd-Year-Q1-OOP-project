@@ -13,3 +13,23 @@ public class Settings {
 	public double getRatePerKwh() {
 		return ratePerKwh;
 	}
+
+	public int getDaysPerMonth() {
+		return daysPerMonth;
+	}
+
+	public boolean setLabName(String labName) {
+		if (labName == null || labName.trim().isEmpty()) {
+			return false;
+		}
+		this.labName = labName.trim();
+		return true;
+	}
+
+	public boolean setRatePerKwh(double ratePerKwh) {
+		if (!(ratePerKwh > 0 && ratePerKwh <= 1000000)) {
+			return false;
+		}
+		this.ratePerKwh = ratePerKwh;
+		return true;
+	}
