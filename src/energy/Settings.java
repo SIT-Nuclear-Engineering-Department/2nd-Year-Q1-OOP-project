@@ -33,3 +33,17 @@ public class Settings {
 		this.ratePerKwh = ratePerKwh;
 		return true;
 	}
+
+	public boolean setDaysPerMonth(int daysPerMonth) {
+		if (daysPerMonth < 1 || daysPerMonth > 31) {
+			return false;
+		}
+		this.daysPerMonth = daysPerMonth;
+		return true;
+	}
+
+	/** True when a report can be calculated. */
+	public boolean isComplete() {
+		return ratePerKwh > 0 && daysPerMonth > 0;
+	}
+}
