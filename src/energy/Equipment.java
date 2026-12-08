@@ -80,3 +80,20 @@ public class Equipment {
 		this.quantity = quantity;
 		return true;
 	}
+
+	public boolean setHoursPerDay(double hoursPerDay) {
+		if (!(hoursPerDay > 0 && hoursPerDay <= 24)) {
+			return false;
+		}
+		this.hoursPerDay = hoursPerDay;
+		return true;
+	}
+
+	public boolean setUsageFactor(double usageFactor) {
+		if (!(usageFactor > 0 && usageFactor <= 100)) {
+			return false;
+		}
+		this.usageFactor = usageFactor;
+		return true;
+	}
+}
