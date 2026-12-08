@@ -26,3 +26,21 @@ public class Lab {
 	public int getTypeCapacity() {
 		return types.length;
 	}
+
+	public boolean isTypeListFull() {
+		return typeCount == types.length;
+	}
+
+	public EquipmentType getType(int index) {
+		return types[index];
+	}
+
+	/** Registers a type. Returns false when the list is full or the name is taken. */
+	public boolean addType(EquipmentType type) {
+		if (isTypeListFull() || indexOfType(type.getName()) >= 0) {
+			return false;
+		}
+		types[typeCount] = type;
+		typeCount++;
+		return true;
+	}
