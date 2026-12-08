@@ -44,3 +44,22 @@ public class Lab {
 		typeCount++;
 		return true;
 	}
+
+	/** Returns the position of the type with this name, or -1 if there is none. */
+	public int indexOfType(String name) {
+		for (int i = 0; i < typeCount; i++) {
+			if (types[i].getName().equalsIgnoreCase(name.trim())) {
+				return i;
+			}
+		}
+		return -1;
+	}
+
+	public boolean isTypeInUse(EquipmentType type) {
+		for (int i = 0; i < count; i++) {
+			if (equipment[i].getType() == type) {
+				return true;
+			}
+		}
+		return false;
+	}
