@@ -64,3 +64,19 @@ public class Equipment {
 		this.type = type;
 		return true;
 	}
+
+	public boolean setPowerRating(double powerRating) {
+		if (!(powerRating > 0 && powerRating <= 100000)) {
+			return false;
+		}
+		this.powerRating = powerRating;
+		return true;
+	}
+
+	public boolean setQuantity(int quantity) {
+		if (quantity <= 0 || quantity > 10000) {
+			return false;
+		}
+		this.quantity = quantity;
+		return true;
+	}
