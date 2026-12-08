@@ -12,3 +12,17 @@ public class Lab {
 		this.types = new EquipmentType[typeCapacity];
 		this.equipment = new Equipment[equipmentCapacity];
 	}
+
+	public Settings getSettings() {
+		return settings;
+	}
+
+	// ----- equipment types -----
+
+	public int getTypeCount() {
+		return typeCount;
+	}
+
+	public int getTypeCapacity() {
+		return types.length;
+	}
