@@ -82,3 +82,25 @@ public class Lab {
 	public int getCount() {
 		return count;
 	}
+
+	public int getCapacity() {
+		return equipment.length;
+	}
+
+	public boolean isFull() {
+		return count == equipment.length;
+	}
+
+	public Equipment getEquipment(int index) {
+		return equipment[index];
+	}
+
+	/** Adds a record. Returns false when the array is full or the record has no type. */
+	public boolean add(Equipment item) {
+		if (isFull() || item.getType() == null) {
+			return false;
+		}
+		equipment[count] = item;
+		count++;
+		return true;
+	}
