@@ -63,3 +63,22 @@ public class Lab {
 		}
 		return false;
 	}
+
+	/** Removes a type. Returns false when equipment still uses it. */
+	public boolean removeTypeAt(int index) {
+		if (isTypeInUse(types[index])) {
+			return false;
+		}
+		for (int i = index; i < typeCount - 1; i++) {
+			types[i] = types[i + 1];
+		}
+		typeCount--;
+		types[typeCount] = null;
+		return true;
+	}
+
+	// ----- equipment records -----
+
+	public int getCount() {
+		return count;
+	}
