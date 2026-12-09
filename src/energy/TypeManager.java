@@ -66,3 +66,37 @@ public class TypeManager {
 		}
 		System.out.println("Type updated.");
 	}
+
+	public void remove() {
+		if (lab.getTypeCount() == 0) {
+			viewAll();
+			return;
+		}
+		EquipmentType type = choose();
+		if (lab.removeTypeAt(lab.indexOfType(type.getName()))) {
+			System.out.println("Type removed.");
+		} else {
+			System.out.println("Equipment still uses this type. Remove or change that equipment first.");
+		}
+	}
+
+	private void askName(EquipmentType type) {
+		while (true) {
+			String name = input.readLine("Type name: ");
+			int same = lab.indexOfType(name);
+			if (same >= 0 && lab.getType(same) != type) {
+				System.out.println("That type is already registered.");
+			} else if (type.setName(name)) {
+				return;
+			} else {
+				System.out.println("The name cannot be empty.");
+			}
+		}
+	}
+
+	private void askPower(EquipmentType type) {
+		while (!type.setDefaultPower(input.readDouble("Default power of one unit (W): "))) {
+			System.out.println("Power must be more than 0 and at most 100000 W.");
+		}
+	}
+}
