@@ -21,3 +21,26 @@ public class TypeManager {
 		lab.addType(type);
 		System.out.println("Type registered.");
 	}
+
+	public void viewAll() {
+		if (lab.getTypeCount() == 0) {
+			System.out.println("No equipment types are registered yet.");
+			return;
+		}
+		System.out.printf("%-4s %-20s %18s%n", "No.", "Type", "Default power (W)");
+		for (int i = 0; i < lab.getTypeCount(); i++) {
+			System.out.printf("%-4d %-20s %18.1f%n", i + 1, lab.getType(i).getName(), lab.getType(i).getDefaultPower());
+		}
+	}
+
+	/** Shows the types and returns the chosen one. There must be at least one. */
+	public EquipmentType choose() {
+		viewAll();
+		while (true) {
+			int number = input.readInt("Type number: ");
+			if (number >= 1 && number <= lab.getTypeCount()) {
+				return lab.getType(number - 1);
+			}
+			System.out.println("Choose a number from the list.");
+		}
+	}
