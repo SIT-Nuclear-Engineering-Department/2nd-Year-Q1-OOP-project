@@ -19,3 +19,17 @@ public class InputReader {
 		}
 		return keyboard.nextLine().trim();
 	}
+
+	public int readInt(String prompt) {
+		while (true) {
+			Scanner line = new Scanner(readLine(prompt));
+			line.useLocale(Locale.US);
+			if (line.hasNextInt()) {
+				int value = line.nextInt();
+				if (!line.hasNext()) {
+					return value;
+				}
+			}
+			System.out.println("Please enter a whole number.");
+		}
+	}
