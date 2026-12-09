@@ -104,3 +104,23 @@ public class Lab {
 		count++;
 		return true;
 	}
+
+	/** Returns the position of the record with this ID, or -1 if there is none. */
+	public int indexOfId(String id) {
+		for (int i = 0; i < count; i++) {
+			if (equipment[i].getId().equalsIgnoreCase(id.trim())) {
+				return i;
+			}
+		}
+		return -1;
+	}
+
+	/** Removes a record and moves the later records one place back. */
+	public void removeAt(int index) {
+		for (int i = index; i < count - 1; i++) {
+			equipment[i] = equipment[i + 1];
+		}
+		count--;
+		equipment[count] = null;
+	}
+}
