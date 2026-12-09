@@ -45,3 +45,34 @@ public class EquipmentManager {
 		lab.add(item);
 		System.out.println("Record added.");
 	}
+
+	public void viewAll() {
+		if (lab.getCount() == 0) {
+			System.out.println("There are no records yet.");
+			return;
+		}
+		printHeader();
+		for (int i = 0; i < lab.getCount(); i++) {
+			printRow(lab.getEquipment(i));
+		}
+	}
+
+	/** Finds records whose ID or name matches, ignoring upper and lower case. */
+	public void search() {
+		String term = input.readLine("Enter an ID, name or type: ");
+		boolean found = false;
+		for (int i = 0; i < lab.getCount(); i++) {
+			Equipment item = lab.getEquipment(i);
+			if (item.getId().equalsIgnoreCase(term) || item.getName().equalsIgnoreCase(term)
+					|| item.getType().getName().equalsIgnoreCase(term)) {
+				if (!found) {
+					printHeader();
+					found = true;
+				}
+				printRow(item);
+			}
+		}
+		if (!found) {
+			System.out.println("No matching record.");
+		}
+	}
