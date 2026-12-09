@@ -59,3 +59,17 @@ public class InputReader {
 			System.out.println("Please enter a number.");
 		}
 	}
+
+	/** Returns NaN when the text is not a normal number. */
+	private double parseDouble(String text) {
+		Scanner line = new Scanner(text);
+		line.useLocale(Locale.US);
+		if (line.hasNextDouble()) {
+			double value = line.nextDouble();
+			if (!line.hasNext() && Double.isFinite(value)) {
+				return value;
+			}
+		}
+		return Double.NaN;
+	}
+}
