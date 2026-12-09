@@ -44,3 +44,25 @@ public class TypeManager {
 			System.out.println("Choose a number from the list.");
 		}
 	}
+
+	/** A new default is used for new equipment. Existing records keep their power. */
+	public void update() {
+		if (lab.getTypeCount() == 0) {
+			viewAll();
+			return;
+		}
+		EquipmentType type = choose();
+		System.out.println("1. Name  2. Default power");
+		switch (input.readInt("What do you want to change? ")) {
+		case 1:
+			askName(type);
+			break;
+		case 2:
+			askPower(type);
+			break;
+		default:
+			System.out.println("Invalid choice. Nothing was changed.");
+			return;
+		}
+		System.out.println("Type updated.");
+	}
