@@ -33,3 +33,29 @@ public class InputReader {
 			System.out.println("Please enter a whole number.");
 		}
 	}
+
+	public double readDouble(String prompt) {
+		while (true) {
+			String text = readLine(prompt);
+			double value = parseDouble(text);
+			if (!Double.isNaN(value)) {
+				return value;
+			}
+			System.out.println("Please enter a number.");
+		}
+	}
+
+	/** Like readDouble, but an empty line gives the default value. */
+	public double readDouble(String prompt, double defaultValue) {
+		while (true) {
+			String text = readLine(prompt);
+			if (text.isEmpty()) {
+				return defaultValue;
+			}
+			double value = parseDouble(text);
+			if (!Double.isNaN(value)) {
+				return value;
+			}
+			System.out.println("Please enter a number.");
+		}
+	}
