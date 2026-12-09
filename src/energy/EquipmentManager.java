@@ -1,0 +1,47 @@
+package energy;
+
+/** Adds, views, searches, updates and removes equipment records. */
+public class EquipmentManager {
+	private Lab lab;
+	private InputReader input;
+	private TypeManager types;
+
+	public EquipmentManager(Lab lab, InputReader input, TypeManager types) {
+		this.lab = lab;
+		this.input = input;
+		this.types = types;
+	}
+
+	public void add() {
+		if (lab.getTypeCount() == 0) {
+			System.out.println("Register an equipment type first.");
+			return;
+		}
+		if (lab.isFull()) {
+			System.out.println("The equipment list is full (" + lab.getCapacity() + " records).");
+			return;
+		}
+
+		Equipment item = new Equipment();
+		while (true) {
+			String id = input.readLine("Equipment ID: ");
+			if (lab.indexOfId(id) >= 0) {
+				System.out.println("That ID is already used.");
+			} else if (item.setId(id)) {
+				break;
+			} else {
+				System.out.println("The ID cannot be empty.");
+			}
+		}
+		item.setType(types.choose());
+		askName(item);
+		askNewPowerRating(item);
+		askQuantity(item);
+		askHours(item);
+		while (!item.setUsageFactor(input.readDouble("Usage factor in %, Enter for 100: ", 100))) {
+			System.out.println("Usage factor must be more than 0 and at most 100.");
+		}
+
+		lab.add(item);
+		System.out.println("Record added.");
+	}
