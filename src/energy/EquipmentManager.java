@@ -145,3 +145,26 @@ public class EquipmentManager {
 			System.out.println("Power must be more than 0 and at most 100000 W.");
 		}
 	}
+
+	private void askQuantity(Equipment item) {
+		while (!item.setQuantity(input.readInt("Quantity: "))) {
+			System.out.println("Quantity must be from 1 to 10000.");
+		}
+	}
+
+	private void askHours(Equipment item) {
+		while (!item.setHoursPerDay(input.readDouble("Operating hours per day: "))) {
+			System.out.println("Hours must be more than 0 and at most 24.");
+		}
+	}
+
+	private void printHeader() {
+		System.out.printf("%-8s %-16s %-20s %10s %6s %8s %8s%n", "ID", "Type", "Name", "Power (W)", "Qty", "Hours",
+				"Usage %");
+	}
+
+	private void printRow(Equipment item) {
+		System.out.printf("%-8s %-16s %-20s %10.1f %6d %8.1f %8.0f%n", item.getId(), item.getType().getName(), item.getName(),
+				item.getPowerRating(), item.getQuantity(), item.getHoursPerDay(), item.getUsageFactor());
+	}
+}
