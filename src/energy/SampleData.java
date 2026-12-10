@@ -21,3 +21,24 @@ public class SampleData {
 		addEquipment(lab, "F1", "Ceiling fans", fan, 4, 8);
 		addEquipment(lab, "P1", "Lab printer", printer, 1, 2);
 	}
+
+	private static EquipmentType addType(Lab lab, String name, double power) {
+		EquipmentType type = new EquipmentType();
+		type.setName(name);
+		type.setDefaultPower(power);
+		lab.addType(type);
+		return type;
+	}
+
+	/** The record starts with the default power of its type. */
+	private static void addEquipment(Lab lab, String id, String name, EquipmentType type, int quantity, double hours) {
+		Equipment item = new Equipment();
+		item.setId(id);
+		item.setName(name);
+		item.setType(type);
+		item.setPowerRating(type.getDefaultPower());
+		item.setQuantity(quantity);
+		item.setHoursPerDay(hours);
+		lab.add(item);
+	}
+}
