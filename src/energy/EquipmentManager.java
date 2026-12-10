@@ -130,3 +130,18 @@ public class EquipmentManager {
 			System.out.println("The name cannot be empty.");
 		}
 	}
+
+	/** Pressing Enter takes the default power of the type. */
+	private void askNewPowerRating(Equipment item) {
+		double usual = item.getType().getDefaultPower();
+		String prompt = String.format("Power rating of one unit (W), Enter for %.1f: ", usual);
+		while (!item.setPowerRating(input.readDouble(prompt, usual))) {
+			System.out.println("Power must be more than 0 and at most 100000 W.");
+		}
+	}
+
+	private void askPowerRating(Equipment item) {
+		while (!item.setPowerRating(input.readDouble("Power rating of one unit (W): "))) {
+			System.out.println("Power must be more than 0 and at most 100000 W.");
+		}
+	}
