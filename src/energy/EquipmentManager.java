@@ -76,3 +76,41 @@ public class EquipmentManager {
 			System.out.println("No matching record.");
 		}
 	}
+
+	public void update() {
+		int index = lab.indexOfId(input.readLine("ID of the record to update: "));
+		if (index < 0) {
+			System.out.println("No record has that ID.");
+			return;
+		}
+		Equipment item = lab.getEquipment(index);
+
+		System.out.println("1. Name  2. Power rating  3. Quantity  4. Hours per day  5. Type  6. Usage factor");
+		int choice = input.readInt("What do you want to change? ");
+		switch (choice) {
+		case 1:
+			askName(item);
+			break;
+		case 2:
+			askPowerRating(item);
+			break;
+		case 3:
+			askQuantity(item);
+			break;
+		case 4:
+			askHours(item);
+			break;
+		case 5:
+			item.setType(types.choose());
+			break;
+		case 6:
+			while (!item.setUsageFactor(input.readDouble("Usage factor in %: "))) {
+				System.out.println("Usage factor must be more than 0 and at most 100.");
+			}
+			break;
+		default:
+			System.out.println("Invalid choice. Nothing was changed.");
+			return;
+		}
+		System.out.println("Record updated.");
+	}
