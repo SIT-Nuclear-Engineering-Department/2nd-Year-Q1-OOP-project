@@ -22,3 +22,19 @@ public class EnergyCalculator {
 		}
 		return total;
 	}
+
+	public double totalDailyEnergy(Lab lab) {
+		double total = 0;
+		for (int i = 0; i < lab.getCount(); i++) {
+			total += dailyEnergy(lab.getEquipment(i));
+		}
+		return total;
+	}
+
+	public double monthlyEnergy(double dailyKwh) {
+		return dailyKwh * settings.getDaysPerMonth();
+	}
+
+	public double yearlyEnergy(double dailyKwh) {
+		return monthlyEnergy(dailyKwh) * 12;
+	}
