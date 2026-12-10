@@ -60,3 +60,34 @@ public class EnergyCalculator {
 		}
 		return highest;
 	}
+
+	/** The types that have equipment, ordered from the most energy to the least. */
+	public EquipmentType[] rankedTypes(Lab lab) {
+		int used = 0;
+		for (int i = 0; i < lab.getTypeCount(); i++) {
+			if (lab.isTypeInUse(lab.getType(i))) {
+				used++;
+			}
+		}
+		EquipmentType[] ranked = new EquipmentType[used];
+		int next = 0;
+		for (int i = 0; i < lab.getTypeCount(); i++) {
+			if (lab.isTypeInUse(lab.getType(i))) {
+				ranked[next] = lab.getType(i);
+				next++;
+			}
+		}
+		// Selection sort: move the biggest remaining type to the front.
+		for (int i = 0; i < ranked.length - 1; i++) {
+			int biggest = i;
+			for (int j = i + 1; j < ranked.length; j++) {
+				if (typeDailyEnergy(lab, ranked[j]) > typeDailyEnergy(lab, ranked[biggest])) {
+					biggest = j;
+				}
+			}
+			EquipmentType temp = ranked[i];
+			ranked[i] = ranked[biggest];
+			ranked[biggest] = temp;
+		}
+		return ranked;
+	}
