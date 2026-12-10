@@ -38,3 +38,25 @@ public class EnergyCalculator {
 	public double yearlyEnergy(double dailyKwh) {
 		return monthlyEnergy(dailyKwh) * 12;
 	}
+
+	public double cost(double kwh) {
+		return kwh * settings.getRatePerKwh();
+	}
+
+	/** How much of the laboratory total this amount is, in percent. */
+	public double share(Lab lab, double dailyKwh) {
+		double total = totalDailyEnergy(lab);
+		return total == 0 ? 0 : dailyKwh / total * 100;
+	}
+
+	/** The record that uses the most energy, or null when there is no equipment. */
+	public Equipment highestConsumer(Lab lab) {
+		Equipment highest = null;
+		for (int i = 0; i < lab.getCount(); i++) {
+			Equipment item = lab.getEquipment(i);
+			if (highest == null || dailyEnergy(item) > dailyEnergy(highest)) {
+				highest = item;
+			}
+		}
+		return highest;
+	}
