@@ -114,3 +114,19 @@ public class EquipmentManager {
 		}
 		System.out.println("Record updated.");
 	}
+
+	public void remove() {
+		int index = lab.indexOfId(input.readLine("ID of the record to remove: "));
+		if (index < 0) {
+			System.out.println("No record has that ID.");
+			return;
+		}
+		lab.removeAt(index);
+		System.out.println("Record removed.");
+	}
+
+	private void askName(Equipment item) {
+		while (!item.setName(input.readLine("Name: "))) {
+			System.out.println("The name cannot be empty.");
+		}
+	}
