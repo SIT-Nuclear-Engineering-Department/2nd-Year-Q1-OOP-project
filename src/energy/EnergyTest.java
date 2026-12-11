@@ -89,3 +89,21 @@ public class EnergyTest {
 		csv.delete();
 		System.out.println(failed == 0 ? "All checks passed." : failed + " check(s) FAILED.");
 	}
+
+	private static EquipmentType type(String name, double power) {
+		EquipmentType type = new EquipmentType();
+		type.setName(name);
+		type.setDefaultPower(power);
+		return type;
+	}
+
+	private static Equipment item(String id, EquipmentType type, int quantity, double hours) {
+		Equipment item = new Equipment();
+		item.setId(id);
+		item.setName(id + " group");
+		item.setType(type);
+		item.setPowerRating(type.getDefaultPower());
+		item.setQuantity(quantity);
+		item.setHoursPerDay(hours);
+		return item;
+	}
