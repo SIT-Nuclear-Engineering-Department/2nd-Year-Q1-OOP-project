@@ -149,3 +149,17 @@ public class EnergyCalculator {
 		}
 		return saved;
 	}
+
+	/** The savings per day, month and year, as text. */
+	public String savingsText(Lab lab, EquipmentType type, double hoursLess) {
+		double daily = savedDailyEnergy(lab, type, hoursLess);
+		String what = type == null ? "all equipment" : type.getName();
+		String text = String.format("Using %s for %.1f hour(s) less each day would save:%n%n", what, hoursLess);
+		text += String.format("  Daily    %,12.2f kWh   ETB %,14.2f%n", daily, cost(daily));
+		text += String.format("  Monthly  %,12.2f kWh   ETB %,14.2f%n", monthlyEnergy(daily),
+				cost(monthlyEnergy(daily)));
+		text += String.format("  Yearly   %,12.2f kWh   ETB %,14.2f%n", yearlyEnergy(daily),
+				cost(yearlyEnergy(daily)));
+		text += String.format("%nThat is %.1f%% of the laboratory total.%n", share(lab, daily));
+		return text;
+	}
