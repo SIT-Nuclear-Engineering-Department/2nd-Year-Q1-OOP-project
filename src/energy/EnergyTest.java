@@ -107,3 +107,15 @@ public class EnergyTest {
 		item.setHoursPerDay(hours);
 		return item;
 	}
+
+	private static void same(String name, double expected, double actual) {
+		check(name, Math.abs(expected - actual) < 0.000001);
+	}
+
+	private static void check(String name, boolean passed) {
+		System.out.println((passed ? "PASS  " : "FAIL  ") + name);
+		if (!passed) {
+			failed++;
+		}
+	}
+}
