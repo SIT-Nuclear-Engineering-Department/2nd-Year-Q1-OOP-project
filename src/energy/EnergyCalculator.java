@@ -204,3 +204,14 @@ public class EnergyCalculator {
 			System.out.print(warnings);
 		}
 	}
+
+	private void printPeriods(double dailyKwh) {
+		printLine("Daily", dailyKwh);
+		printLine("Monthly", monthlyEnergy(dailyKwh));
+		printLine("Yearly", yearlyEnergy(dailyKwh));
+	}
+
+	private void printLine(String period, double kwh) {
+		System.out.printf("  %-8s %,14.2f kWh   cost ETB %,14.2f%n", period, kwh, cost(kwh));
+	}
+}
