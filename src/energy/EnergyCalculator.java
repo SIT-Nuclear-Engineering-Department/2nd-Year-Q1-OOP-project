@@ -109,3 +109,27 @@ public class EnergyCalculator {
 		}
 		return text;
 	}
+
+	/**
+	 * Points out unusual use: much more power than usual for the type, very long hours,
+	 * or one record taking a large part of the total. One warning per line.
+	 */
+	public String warnings(Lab lab) {
+		String text = "";
+		for (int i = 0; i < lab.getCount(); i++) {
+			Equipment item = lab.getEquipment(i);
+			String who = item.getName() + " (" + item.getId() + ")";
+			if (item.getPowerRating() > item.getType().getDefaultPower() * 1.25) {
+				text += String.format("%s: %,.0f W each, more than 25%% above the usual %,.0f W%n", who,
+						item.getPowerRating(), item.getType().getDefaultPower());
+			}
+			if (item.getHoursPerDay() > 12) {
+				text += String.format("%s: runs %.1f hours a day, more than 12%n", who, item.getHoursPerDay());
+			}
+			double share = share(lab, dailyEnergy(item));
+			if (lab.getCount() > 1 && share >= 30) {
+				text += String.format("%s: uses %.1f%% of the laboratory total%n", who, share);
+			}
+		}
+		return text;
+	}
