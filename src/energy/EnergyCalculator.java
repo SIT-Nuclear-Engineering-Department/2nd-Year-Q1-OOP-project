@@ -163,3 +163,44 @@ public class EnergyCalculator {
 		text += String.format("%nThat is %.1f%% of the laboratory total.%n", share(lab, daily));
 		return text;
 	}
+
+	/** Prints the report, grouped by equipment type. */
+	public void printReport(Lab lab) {
+		System.out.println();
+		System.out.println("===== ENERGY USAGE REPORT: " + settings.getLabName() + " =====");
+		System.out.printf("Rate per kWh: ETB %,.2f   Operating days per month: %d%n", settings.getRatePerKwh(),
+				settings.getDaysPerMonth());
+
+		for (int t = 0; t < lab.getTypeCount(); t++) {
+			EquipmentType type = lab.getType(t);
+			if (!lab.isTypeInUse(type)) {
+				continue;
+			}
+			System.out.println();
+			System.out.println("=== " + type.getName() + " ===");
+			for (int i = 0; i < lab.getCount(); i++) {
+				Equipment item = lab.getEquipment(i);
+				if (item.getType() == type) {
+					System.out.printf("[%s] %s  (%d x %,.1f W, %.1f h/day, %.0f%% usage)%n", item.getId(),
+							item.getName(), item.getQuantity(), item.getPowerRating(), item.getHoursPerDay(),
+							item.getUsageFactor());
+					printPeriods(dailyEnergy(item));
+				}
+			}
+			double daily = typeDailyEnergy(lab, type);
+			System.out.printf("Subtotal for %s (%.1f%% of the total):%n", type.getName(), share(lab, daily));
+			printPeriods(daily);
+		}
+
+		System.out.println();
+		System.out.println("----- TOTAL FOR THE LABORATORY -----");
+		printPeriods(totalDailyEnergy(lab));
+		System.out.println();
+		System.out.print(summary(lab));
+		String warnings = warnings(lab);
+		if (!warnings.isEmpty()) {
+			System.out.println();
+			System.out.println("Warnings:");
+			System.out.print(warnings);
+		}
+	}
