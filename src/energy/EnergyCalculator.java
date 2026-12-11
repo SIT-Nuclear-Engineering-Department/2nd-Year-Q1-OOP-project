@@ -91,3 +91,21 @@ public class EnergyCalculator {
 		}
 		return ranked;
 	}
+
+	/** The highest consumer and the comparison of types, as text. */
+	public String summary(Lab lab) {
+		Equipment highest = highestConsumer(lab);
+		if (highest == null) {
+			return "";
+		}
+		String text = String.format("Highest consumer: %s (%s), %,.2f kWh a day, %.1f%% of the total%n",
+				highest.getName(), highest.getId(), dailyEnergy(highest), share(lab, dailyEnergy(highest)));
+		text += String.format("Equipment types, highest first:%n");
+		EquipmentType[] ranked = rankedTypes(lab);
+		for (int i = 0; i < ranked.length; i++) {
+			double daily = typeDailyEnergy(lab, ranked[i]);
+			text += String.format("  %d. %s: %,.2f kWh a day (%.1f%%)%n", i + 1, ranked[i].getName(), daily,
+					share(lab, daily));
+		}
+		return text;
+	}
