@@ -133,3 +133,19 @@ public class EnergyCalculator {
 		}
 		return text;
 	}
+
+	/**
+	 * Daily energy saved by running equipment for fewer hours.
+	 * A null type means all equipment. A record cannot save more hours than it runs.
+	 */
+	public double savedDailyEnergy(Lab lab, EquipmentType type, double hoursLess) {
+		double saved = 0;
+		for (int i = 0; i < lab.getCount(); i++) {
+			Equipment item = lab.getEquipment(i);
+			if (type == null || item.getType() == type) {
+				double hours = Math.min(hoursLess, item.getHoursPerDay());
+				saved += dailyEnergy(item) * hours / item.getHoursPerDay();
+			}
+		}
+		return saved;
+	}
