@@ -50,3 +50,41 @@ public class DataStore {
 		file.delete();
 		return temp.renameTo(file);
 	}
+
+	/** Fills an empty lab from the file. Returns false when the file cannot be read or is damaged. */
+	public boolean load(Lab lab) {
+		try (Scanner in = new Scanner(file, "UTF-8")) {
+			while (in.hasNextLine()) {
+				String[] part = in.nextLine().split("\t", -1);
+				if (part[0].equals("SETTINGS")) {
+					Settings settings = lab.getSettings();
+					settings.setLabName(part[1]);
+					// These stay empty (0) until the user has entered them.
+					settings.setRatePerKwh(Double.parseDouble(part[2]));
+					settings.setDaysPerMonth(Integer.parseInt(part[3]));
+				} else if (part[0].equals("TYPE")) {
+					EquipmentType type = new EquipmentType();
+					if (!(type.setName(part[1]) && type.setDefaultPower(Double.parseDouble(part[2]))
+							&& lab.addType(type))) {
+						return false;
+					}
+				} else if (part[0].equals("EQUIPMENT")) {
+					int typeIndex = lab.indexOfType(part[3]);
+					Equipment item = new Equipment();
+					if (typeIndex < 0 || lab.indexOfId(part[1]) >= 0
+							|| !(item.setId(part[1]) && item.setName(part[2]) && item.setType(lab.getType(typeIndex))
+									&& item.setPowerRating(Double.parseDouble(part[4]))
+									&& item.setQuantity(Integer.parseInt(part[5]))
+									&& item.setHoursPerDay(Double.parseDouble(part[6]))
+									&& item.setUsageFactor(Double.parseDouble(part[7])) && lab.add(item))) {
+						return false;
+					}
+				} else {
+					return false;
+				}
+			}
+			return in.ioException() == null;
+		} catch (IOException | NumberFormatException | ArrayIndexOutOfBoundsException e) {
+			return false;
+		}
+	}
