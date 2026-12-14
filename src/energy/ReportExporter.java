@@ -37,3 +37,20 @@ public class ReportExporter {
 			return false;
 		}
 	}
+
+	private void writeRow(PrintWriter out, Lab lab, String type, String id, String name, double daily) {
+		double monthly = calculator.monthlyEnergy(daily);
+		double yearly = calculator.yearlyEnergy(daily);
+		out.printf(Locale.US, "%s,%s,%s,%.1f,%.2f,%.2f,%.2f,%.2f,%.2f,%.2f%n", text(type), text(id), text(name),
+				calculator.share(lab, daily), daily, calculator.cost(daily), monthly, calculator.cost(monthly), yearly,
+				calculator.cost(yearly));
+	}
+
+	/** Quotes a value, and stops a spreadsheet from running it as a formula. */
+	private String text(String value) {
+		if (!value.isEmpty() && "=+-@".indexOf(value.charAt(0)) >= 0) {
+			value = "'" + value;
+		}
+		return "\"" + value.replace("\"", "\"\"") + "\"";
+	}
+}
