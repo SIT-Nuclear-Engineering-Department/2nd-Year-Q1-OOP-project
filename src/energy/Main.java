@@ -56,3 +56,26 @@ public class Main {
 			}
 		}
 	}
+
+	/** Keeps the file up to date after every change. */
+	private static void save() {
+		if (!store.save(lab)) {
+			System.out.println("Warning: the data could not be saved.");
+		}
+	}
+
+	private static void editSettings() {
+		Settings settings = lab.getSettings();
+		System.out.println("Current lab name: " + settings.getLabName());
+		String name = input.readLine("Lab name (Enter to keep): ");
+		if (!name.isEmpty()) {
+			settings.setLabName(name);
+		}
+		while (!settings.setRatePerKwh(input.readDouble("Electricity rate per kWh (ETB): "))) {
+			System.out.println("The rate must be more than 0.");
+		}
+		while (!settings.setDaysPerMonth(input.readInt("Operating days per month: "))) {
+			System.out.println("Days must be from 1 to 31.");
+		}
+		System.out.println("Settings saved.");
+	}
