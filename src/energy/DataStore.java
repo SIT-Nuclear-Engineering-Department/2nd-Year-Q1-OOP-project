@@ -110,3 +110,18 @@ public class DataStore {
 		}
 		return lab;
 	}
+
+	public String getMessage() {
+		return message;
+	}
+
+	private void writeLine(PrintWriter out, String... values) {
+		for (int i = 0; i < values.length; i++) {
+			if (i > 0) {
+				out.print('\t');
+			}
+			out.print(values[i].replace('\t', ' '));
+		}
+		out.println();
+	}
+}
