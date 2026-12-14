@@ -88,3 +88,25 @@ public class DataStore {
 			return false;
 		}
 	}
+
+	/**
+	 * Returns the saved laboratory, or one with sample data the first time.
+	 * A damaged file is kept as a .bak copy. getMessage() says what happened.
+	 */
+	public Lab open(int typeCapacity, int equipmentCapacity) {
+		Lab lab = new Lab(typeCapacity, equipmentCapacity);
+		if (!exists()) {
+			SampleData.load(lab);
+			message = "Sample equipment is loaded. Your changes will be saved.";
+		} else if (load(lab)) {
+			message = "Saved data loaded.";
+		} else {
+			File backup = new File(file.getPath() + ".bak");
+			backup.delete();
+			file.renameTo(backup);
+			lab = new Lab(typeCapacity, equipmentCapacity);
+			SampleData.load(lab);
+			message = "The saved file was damaged and was kept as " + backup.getName() + ". Sample data is loaded.";
+		}
+		return lab;
+	}
