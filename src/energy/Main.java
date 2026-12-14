@@ -79,3 +79,32 @@ public class Main {
 		}
 		System.out.println("Settings saved.");
 	}
+
+	private static void typeMenu() {
+		while (true) {
+			System.out.println();
+			System.out.println("--- Equipment types ---");
+			System.out.println("1. Register  2. View  3. Update  4. Remove  0. Back");
+			switch (input.readInt("Choose an option: ")) {
+			case 1:
+				types.add();
+				save();
+				break;
+			case 2:
+				types.viewAll();
+				break;
+			case 3:
+				types.update();
+				save();
+				break;
+			case 4:
+				types.remove();
+				save();
+				break;
+			case 0:
+				return;
+			default:
+				System.out.println("Please choose a number from the menu.");
+			}
+		}
+	}
