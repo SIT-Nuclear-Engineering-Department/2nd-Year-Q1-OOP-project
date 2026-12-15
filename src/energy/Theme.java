@@ -52,3 +52,48 @@ public class Theme {
 			}
 		}
 	}
+
+	/** A white box with a thin border. */
+	public static void card(JPanel panel) {
+		panel.setName("card");
+		panel.setOpaque(true);
+		panel.setBackground(Color.WHITE);
+		panel.setBorder(cardBorder());
+	}
+
+	private static Border cardBorder() {
+		return BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(LINE),
+				BorderFactory.createEmptyBorder(14, 16, 14, 16));
+	}
+
+	/** Styles every component inside the container. */
+	public static void style(Container container) {
+		for (Component child : container.getComponents()) {
+			if (child instanceof JButton) {
+				button((JButton) child);
+			} else if (child instanceof JTextField) {
+				child.setBackground(Color.WHITE);
+				((JTextField) child).setBorder(BorderFactory.createCompoundBorder(
+						BorderFactory.createLineBorder(LINE), BorderFactory.createEmptyBorder(6, 8, 6, 8)));
+			} else if (child instanceof JTable) {
+				table((JTable) child);
+			} else if (child instanceof JComboBox) {
+				child.setBackground(Color.WHITE);
+				child.setPreferredSize(new Dimension(child.getPreferredSize().width + 12, 32));
+			} else if (child instanceof JTextArea) {
+				((JTextArea) child).setBorder(BorderFactory.createEmptyBorder(8, 10, 8, 10));
+			} else {
+				if (child instanceof JScrollPane) {
+					((JScrollPane) child).setBorder(BorderFactory.createLineBorder(LINE));
+					((JScrollPane) child).getViewport().setBackground(Color.WHITE);
+				} else if (child instanceof JPanel && !"card".equals(child.getName())) {
+					((JPanel) child).setOpaque(false);
+				} else if (child instanceof JLabel && child.getName() == null) {
+					child.setForeground(TEXT);
+				}
+				if (child instanceof Container) {
+					style((Container) child);
+				}
+			}
+		}
+	}
