@@ -161,3 +161,26 @@ public class Main {
 		System.out.println();
 		System.out.print(new EnergyCalculator(lab.getSettings()).savingsText(lab, type, hours));
 	}
+
+	private static void showReport() {
+		if (!lab.getSettings().isComplete()) {
+			System.out.println("Fill in the settings first (option 1).");
+		} else if (lab.getCount() == 0) {
+			System.out.println("Add some equipment first.");
+		} else {
+			EnergyCalculator calculator = new EnergyCalculator(lab.getSettings());
+			calculator.printReport(lab);
+			if (input.readLine("Save this report as a CSV file? (y/n): ").equalsIgnoreCase("y")) {
+				File file = new File("energy-report.csv");
+				if (file.exists() && !input.readLine("Replace the old " + file.getName() + "? (y/n): ")
+						.equalsIgnoreCase("y")) {
+					System.out.println("Nothing was saved.");
+				} else if (new ReportExporter(calculator).writeCsv(lab, file)) {
+					System.out.println("Saved to " + file.getAbsolutePath());
+				} else {
+					System.out.println("The file could not be saved.");
+				}
+			}
+		}
+	}
+}
