@@ -111,3 +111,47 @@ public class Theme {
 		button.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(primary ? ACCENT : LINE),
 				BorderFactory.createEmptyBorder(8, 16, 8, 16)));
 	}
+
+	private static void table(JTable table) {
+		table.setRowHeight(26);
+		table.setShowVerticalLines(false);
+		table.setGridColor(LINE);
+		table.setFillsViewportHeight(true);
+		table.setSelectionBackground(ACCENT);
+		table.setSelectionForeground(Color.WHITE);
+		table.getTableHeader().setReorderingAllowed(false);
+
+		DefaultTableCellRenderer header = new DefaultTableCellRenderer();
+		header.setFont(header.getFont().deriveFont(Font.BOLD));
+		header.setBackground(BACKGROUND);
+		header.setForeground(MUTED);
+		header.setBorder(BorderFactory.createEmptyBorder(8, 4, 8, 4));
+		table.getTableHeader().setDefaultRenderer((t, value, selected, focus, row, column) -> {
+			header.getTableCellRendererComponent(t, value, false, false, row, column);
+			header.setFont(header.getFont().deriveFont(Font.BOLD));
+			header.setBorder(BorderFactory.createEmptyBorder(8, 4, 8, 4));
+			return header;
+		});
+
+		table.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
+			private static final long serialVersionUID = 1L;
+
+			@Override
+			public Component getTableCellRendererComponent(JTable t, Object value, boolean selected, boolean focus,
+					int row, int column) {
+				super.getTableCellRendererComponent(t, value, selected, false, row, column);
+				String first = String.valueOf(t.getValueAt(row, 0));
+				boolean total = first.equals("TOTAL") || first.startsWith("Subtotal");
+				if (!selected) {
+					setBackground(total ? TOTAL_ROW : row % 2 == 0 ? Color.WHITE : STRIPE);
+					setForeground(TEXT);
+				}
+				setFont(t.getFont().deriveFont(total ? Font.BOLD : Font.PLAIN));
+				setBorder(BorderFactory.createEmptyBorder(0, 8, 0, 8));
+				boolean number = column > 0 && String.valueOf(value).matches("[0-9][0-9,.]*");
+				setHorizontalAlignment(number ? SwingConstants.RIGHT : SwingConstants.LEFT);
+				return this;
+			}
+		});
+	}
+}
