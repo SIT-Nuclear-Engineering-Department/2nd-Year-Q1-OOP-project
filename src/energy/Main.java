@@ -140,3 +140,24 @@ public class Main {
 			}
 		}
 	}
+
+	private static void showSavings() {
+		if (!lab.getSettings().isComplete() || lab.getCount() == 0) {
+			System.out.println("Fill in the settings and add equipment first.");
+			return;
+		}
+		types.viewAll();
+		int number = input.readInt("Type number, or 0 for all equipment: ");
+		if (number < 0 || number > lab.getTypeCount()) {
+			System.out.println("Choose a number from the list.");
+			return;
+		}
+		double hours = input.readDouble("Hours less per day: ");
+		if (!(hours > 0 && hours <= 24)) {
+			System.out.println("Hours must be more than 0 and at most 24.");
+			return;
+		}
+		EquipmentType type = number == 0 ? null : lab.getType(number - 1);
+		System.out.println();
+		System.out.print(new EnergyCalculator(lab.getSettings()).savingsText(lab, type, hours));
+	}
