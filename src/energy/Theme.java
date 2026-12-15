@@ -97,3 +97,17 @@ public class Theme {
 			}
 		}
 	}
+
+	/** Main actions are blue, removing is red, the rest are white. */
+	private static void button(JButton button) {
+		String text = button.getText();
+		boolean primary = text.equals("Add") || text.equals("Register") || text.equals("Save settings")
+				|| text.equals("Generate report") || text.equals("Calculate savings");
+		button.setUI(new BasicButtonUI());
+		button.setOpaque(true);
+		button.setFocusPainted(false);
+		button.setBackground(primary ? ACCENT : Color.WHITE);
+		button.setForeground(primary ? Color.WHITE : text.startsWith("Remove") ? DANGER : TEXT);
+		button.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(primary ? ACCENT : LINE),
+				BorderFactory.createEmptyBorder(8, 16, 8, 16)));
+	}
