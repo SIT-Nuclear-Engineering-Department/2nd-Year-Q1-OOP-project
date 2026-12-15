@@ -108,3 +108,35 @@ public class Main {
 			}
 		}
 	}
+
+	private static void equipmentMenu() {
+		while (true) {
+			System.out.println();
+			System.out.println("--- Equipment ---");
+			System.out.println("1. Add  2. View  3. Search  4. Update  5. Remove  0. Back");
+			switch (input.readInt("Choose an option: ")) {
+			case 1:
+				equipment.add();
+				save();
+				break;
+			case 2:
+				equipment.viewAll();
+				break;
+			case 3:
+				equipment.search();
+				break;
+			case 4:
+				equipment.update();
+				save();
+				break;
+			case 5:
+				equipment.remove();
+				save();
+				break;
+			case 0:
+				return;
+			default:
+				System.out.println("Please choose a number from the menu.");
+			}
+		}
+	}
