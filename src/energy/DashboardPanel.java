@@ -44,3 +44,35 @@ public class DashboardPanel extends JPanel {
 		add(warningBox, BorderLayout.SOUTH);
 		refresh();
 	}
+
+	/** Reads the current data again. */
+	public void refresh() {
+		double total = calculator.totalDailyEnergy(lab);
+		boolean daysSet = lab.getSettings().getDaysPerMonth() > 0;
+		boolean settingsSet = lab.getSettings().isComplete();
+
+		daily.setText(String.format("%,.2f kWh", total));
+		monthly.setText(daysSet ? String.format("%,.2f kWh", calculator.monthlyEnergy(total)) : "Set days");
+		monthlyCost.setText(settingsSet
+				? String.format("ETB %,.2f", calculator.cost(calculator.monthlyEnergy(total)))
+				: "Set settings");
+
+		int devices = 0;
+		for (int i = 0; i < lab.getCount(); i++) {
+			devices += lab.getEquipment(i).getQuantity();
+		}
+		items.setText(lab.getCount() + " records, " + devices + " units");
+
+		EquipmentType[] ranked = calculator.rankedTypes(lab);
+		String[] names = new String[ranked.length];
+		double[] values = new double[ranked.length];
+		for (int i = 0; i < ranked.length; i++) {
+			names[i] = ranked[i].getName();
+			values[i] = calculator.typeDailyEnergy(lab, ranked[i]);
+		}
+		chart.setData(names, values);
+
+		String text = calculator.warnings(lab);
+		warnings.setText(text.isEmpty() ? "No warnings." : text);
+		warnings.setCaretPosition(0);
+	}
