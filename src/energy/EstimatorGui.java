@@ -132,3 +132,18 @@ public class EstimatorGui extends JFrame {
 	private void save(String message) {
 		status.setText(store.save(lab) ? message : "Warning: the data could not be saved.");
 	}
+
+	/** Adds a page and its button in the sidebar. */
+	private void addPage(String name, JPanel page) {
+		Theme.card(page);
+		pages.add(page, name);
+
+		JButton button = new JButton(name);
+		button.setUI(new BasicButtonUI());
+		button.setHorizontalAlignment(SwingConstants.LEFT);
+		button.setBorder(BorderFactory.createEmptyBorder(11, 18, 11, 18));
+		button.setFocusPainted(false);
+		button.setOpaque(true);
+		button.addActionListener(e -> showPage(name));
+		menu.add(button);
+	}
