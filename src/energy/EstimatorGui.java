@@ -165,3 +165,22 @@ public class EstimatorGui extends JFrame {
 			button.setForeground(current ? Color.WHITE : new Color(198, 208, 224));
 		}
 	}
+
+	private JPanel buildSidebar() {
+		JLabel title = new JLabel("<html>Computer Lab<br>Energy Estimator</html>");
+		title.setFont(title.getFont().deriveFont(Font.BOLD, 17f));
+		title.setForeground(Color.WHITE);
+		title.setBorder(BorderFactory.createEmptyBorder(22, 18, 26, 18));
+
+		menu.setOpaque(false);
+		JPanel top = new JPanel(new BorderLayout());
+		top.setOpaque(false);
+		top.add(title, BorderLayout.NORTH);
+		top.add(menu, BorderLayout.CENTER);
+
+		JPanel sidebar = new JPanel(new BorderLayout());
+		sidebar.setBackground(Theme.SIDEBAR);
+		sidebar.setPreferredSize(new Dimension(205, 0));
+		sidebar.add(top, BorderLayout.NORTH);
+		return sidebar;
+	}
