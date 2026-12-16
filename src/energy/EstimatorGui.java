@@ -114,3 +114,21 @@ public class EstimatorGui extends JFrame {
 		showPage("Dashboard");
 		status.setText(store.getMessage());
 	}
+
+	/** Puts the saved settings into the form. */
+	private void showSettings() {
+		Settings settings = lab.getSettings();
+		labNameField.setText(settings.getLabName());
+		if (settings.getRatePerKwh() > 0) {
+			rateField.setText(String.valueOf(settings.getRatePerKwh()));
+		}
+		if (settings.getDaysPerMonth() > 0) {
+			daysField.setText(String.valueOf(settings.getDaysPerMonth()));
+		}
+		setTitle("Computer Lab Energy Usage Estimator - " + settings.getLabName());
+	}
+
+	/** Writes everything to the file after a change. */
+	private void save(String message) {
+		status.setText(store.save(lab) ? message : "Warning: the data could not be saved.");
+	}
