@@ -147,3 +147,21 @@ public class EstimatorGui extends JFrame {
 		button.addActionListener(e -> showPage(name));
 		menu.add(button);
 	}
+
+	private void showPage(String name) {
+		// These two pages read the latest data each time they are opened.
+		if (name.equals("Dashboard")) {
+			dashboard.refresh();
+		} else if (name.equals("Savings")) {
+			savings.refresh();
+		}
+		cards.show(pages, name);
+		status.setText(" "); // an old message does not belong to the new page
+		pageTitle.setText(name);
+		for (int i = 0; i < menu.getComponentCount(); i++) {
+			JButton button = (JButton) menu.getComponent(i);
+			boolean current = button.getText().equals(name);
+			button.setBackground(current ? Theme.ACCENT : Theme.SIDEBAR);
+			button.setForeground(current ? Color.WHITE : new Color(198, 208, 224));
+		}
+	}
