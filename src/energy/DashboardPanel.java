@@ -76,3 +76,27 @@ public class DashboardPanel extends JPanel {
 		warnings.setText(text.isEmpty() ? "No warnings." : text);
 		warnings.setCaretPosition(0);
 	}
+
+	private static JLabel figure() {
+		JLabel label = new JLabel("", SwingConstants.CENTER);
+		label.setFont(label.getFont().deriveFont(Font.BOLD, 18f));
+		return label;
+	}
+
+	private static JPanel card(String title, JLabel value) {
+		JPanel card = titled(title, value);
+		Theme.card(card);
+		return card;
+	}
+
+	/** A component with a small grey heading above it. */
+	private static JPanel titled(String title, java.awt.Component content) {
+		JLabel heading = new JLabel(title);
+		heading.setName("heading");
+		heading.setForeground(Theme.MUTED);
+		JPanel panel = new JPanel(new BorderLayout(0, 8));
+		panel.add(heading, BorderLayout.NORTH);
+		panel.add(content, BorderLayout.CENTER);
+		return panel;
+	}
+}
