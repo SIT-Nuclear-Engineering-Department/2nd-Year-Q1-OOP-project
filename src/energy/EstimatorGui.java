@@ -74,3 +74,43 @@ public class EstimatorGui extends JFrame {
 	public EstimatorGui() {
 		this(DataStore.DEFAULT_FILE);
 	}
+
+	public EstimatorGui(String dataFile) {
+		super("Computer Lab Energy Usage Estimator");
+		store = new DataStore(dataFile);
+		lab = store.open(TYPE_CAPACITY, CAPACITY);
+		calculator = new EnergyCalculator(lab.getSettings());
+		showSettings();
+
+		dashboard = new DashboardPanel(lab, calculator);
+		savings = new SavingsPanel(lab, calculator);
+		addPage("Dashboard", dashboard);
+		addPage("Settings", buildSettingsTab());
+		addPage("Equipment types", buildTypesTab());
+		addPage("Equipment", buildEquipmentTab());
+		addPage("Energy report", buildReportTab());
+		addPage("Savings", savings);
+
+		JPanel main = new JPanel(new BorderLayout(0, 14));
+		main.setBackground(Theme.BACKGROUND);
+		main.setBorder(BorderFactory.createEmptyBorder(18, 20, 10, 20));
+		pageTitle.setFont(pageTitle.getFont().deriveFont(Font.BOLD, 22f));
+		pageTitle.setForeground(Theme.TEXT);
+		status.setForeground(Theme.MUTED);
+		main.add(pageTitle, BorderLayout.NORTH);
+		main.add(pages, BorderLayout.CENTER);
+		main.add(status, BorderLayout.SOUTH);
+		Theme.style(pages);
+
+		add(buildSidebar(), BorderLayout.WEST);
+		add(main, BorderLayout.CENTER);
+		setDefaultCloseOperation(EXIT_ON_CLOSE);
+		setSize(1200, 740);
+		setMinimumSize(new Dimension(1100, 660));
+		setLocationRelativeTo(null);
+
+		typesChanged();
+		dashboard.refresh();
+		showPage("Dashboard");
+		status.setText(store.getMessage());
+	}
