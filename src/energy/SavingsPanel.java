@@ -45,3 +45,32 @@ public class SavingsPanel extends JPanel {
 		add(new JScrollPane(result), BorderLayout.CENTER);
 		refresh();
 	}
+
+	/** Reloads the list of types and clears the old answer. */
+	public void refresh() {
+		typeBox.removeAllItems();
+		typeBox.addItem(ALL);
+		for (int i = 0; i < lab.getTypeCount(); i++) {
+			typeBox.addItem(lab.getType(i).getName());
+		}
+		result.setText("");
+	}
+
+	private void calculate() {
+		double hours;
+		try {
+			hours = Double.parseDouble(hoursField.getText().trim());
+		} catch (NumberFormatException e) {
+			hours = -1;
+		}
+		if (!(hours > 0 && hours <= 24)) {
+			result.setText("Enter the hours as a number above 0 and at most 24.");
+		} else if (!lab.getSettings().isComplete()) {
+			result.setText("Save the settings first.");
+		} else {
+			int index = lab.indexOfType((String) typeBox.getSelectedItem());
+			EquipmentType type = typeBox.getSelectedIndex() == 0 ? null : lab.getType(index);
+			result.setText(calculator.savingsText(lab, type, hours));
+		}
+	}
+}
