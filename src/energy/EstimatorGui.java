@@ -207,3 +207,30 @@ public class EstimatorGui extends JFrame {
 		panel.add(box);
 		return panel;
 	}
+
+	private JPanel buildTypesTab() {
+		JButton addButton = new JButton("Register");
+		JButton updateButton = new JButton("Update selected");
+		JButton removeButton = new JButton("Remove selected");
+		addButton.addActionListener(e -> addType());
+		updateButton.addActionListener(e -> updateType());
+		removeButton.addActionListener(e -> removeType());
+
+		JPanel inputs = new JPanel(new FlowLayout(FlowLayout.LEFT));
+		inputs.add(new JLabel("Type name:"));
+		inputs.add(typeNameField);
+		inputs.add(new JLabel("Default power (W):"));
+		inputs.add(typePowerField);
+		inputs.add(addButton);
+		inputs.add(updateButton);
+		inputs.add(removeButton);
+
+		typeTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+		typeTable.getSelectionModel().addListSelectionListener(e -> fillTypeForm());
+
+		JPanel panel = new JPanel(new BorderLayout(0, 8));
+		panel.setBorder(BorderFactory.createEmptyBorder(10, 10, 0, 10));
+		panel.add(inputs, BorderLayout.NORTH);
+		panel.add(new JScrollPane(typeTable), BorderLayout.CENTER);
+		return panel;
+	}
