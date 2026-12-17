@@ -339,3 +339,31 @@ public class EstimatorGui extends JFrame {
 			save("Settings saved.");
 		}
 	}
+
+	private void addType() {
+		if (lab.isTypeListFull()) {
+			status.setText("The type list is full (" + lab.getTypeCapacity() + " types).");
+			return;
+		}
+		EquipmentType type = readTypeForm(-1);
+		if (type != null) {
+			lab.addType(type);
+			typesChanged();
+			save("Registered " + type.getName() + ".");
+		}
+	}
+
+	private void updateType() {
+		int row = typeTable.getSelectedRow();
+		if (row < 0) {
+			status.setText("Click a type in the table first.");
+			return;
+		}
+		EquipmentType changed = readTypeForm(row);
+		if (changed != null) {
+			lab.getType(row).setName(changed.getName());
+			lab.getType(row).setDefaultPower(changed.getDefaultPower());
+			typesChanged();
+			save("Updated " + changed.getName() + ".");
+		}
+	}
