@@ -184,3 +184,26 @@ public class EstimatorGui extends JFrame {
 		sidebar.add(top, BorderLayout.NORTH);
 		return sidebar;
 	}
+
+	private JPanel buildSettingsTab() {
+		JPanel form = new JPanel(new GridLayout(3, 2, 8, 8));
+		form.add(new JLabel("Lab name"));
+		form.add(labNameField);
+		form.add(new JLabel("Electricity rate per kWh (ETB)"));
+		form.add(rateField);
+		form.add(new JLabel("Operating days per month"));
+		form.add(daysField);
+
+		JButton saveButton = new JButton("Save settings");
+		saveButton.addActionListener(e -> saveSettings());
+		JPanel buttons = new JPanel(new FlowLayout(FlowLayout.LEFT));
+		buttons.add(saveButton);
+
+		JPanel box = new JPanel(new BorderLayout(0, 8));
+		box.add(form, BorderLayout.NORTH);
+		box.add(buttons, BorderLayout.SOUTH);
+
+		JPanel panel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+		panel.add(box);
+		return panel;
+	}
