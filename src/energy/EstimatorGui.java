@@ -293,3 +293,27 @@ public class EstimatorGui extends JFrame {
 		panel.add(new JScrollPane(equipmentTable), BorderLayout.CENTER);
 		return panel;
 	}
+
+	private JPanel buildReportTab() {
+		JButton reportButton = new JButton("Generate report");
+		reportButton.addActionListener(e -> generateReport());
+
+		JPanel inputs = new JPanel(new FlowLayout(FlowLayout.LEFT));
+		inputs.add(reportButton);
+		JButton exportButton = new JButton("Export CSV");
+		exportButton.addActionListener(e -> exportCsv());
+		inputs.add(exportButton);
+		inputs.add(reportHeading);
+
+		JTable reportTable = new JTable(reportModel);
+		reportTable.setFont(reportTable.getFont().deriveFont(Font.PLAIN));
+		reportTable.getColumnModel().getColumn(0).setPreferredWidth(170); // room for long type names
+
+		JPanel panel = new JPanel(new BorderLayout(0, 8));
+		panel.setBorder(BorderFactory.createEmptyBorder(10, 10, 0, 10));
+		panel.add(inputs, BorderLayout.NORTH);
+		panel.add(new JScrollPane(reportTable), BorderLayout.CENTER);
+		summaryArea.setEditable(false);
+		panel.add(new JScrollPane(summaryArea), BorderLayout.SOUTH);
+		return panel;
+	}
