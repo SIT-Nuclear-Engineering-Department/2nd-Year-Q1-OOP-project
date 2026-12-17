@@ -317,3 +317,25 @@ public class EstimatorGui extends JFrame {
 		panel.add(new JScrollPane(summaryArea), BorderLayout.SOUTH);
 		return panel;
 	}
+
+	private void saveSettings() {
+		// Check all three values before saving any of them.
+		Settings checked = new Settings();
+		if (!checked.setLabName(labNameField.getText())) {
+			status.setText("The lab name cannot be empty.");
+		} else if (!checked.setRatePerKwh(parseNumber(rateField))) {
+			status.setText("The rate must be a number above 0.");
+		} else if (!checked.setDaysPerMonth(parseWholeNumber(daysField))) {
+			status.setText("Days must be a whole number from 1 to 31.");
+		} else {
+			Settings settings = lab.getSettings();
+			settings.setLabName(checked.getLabName());
+			settings.setRatePerKwh(checked.getRatePerKwh());
+			settings.setDaysPerMonth(checked.getDaysPerMonth());
+			reportModel.setRowCount(0);
+			reportHeading.setText(" ");
+			summaryArea.setText("");
+			setTitle("Computer Lab Energy Usage Estimator - " + settings.getLabName());
+			save("Settings saved.");
+		}
+	}
