@@ -367,3 +367,18 @@ public class EstimatorGui extends JFrame {
 			save("Updated " + changed.getName() + ".");
 		}
 	}
+
+	private void removeType() {
+		int row = typeTable.getSelectedRow();
+		if (row < 0) {
+			status.setText("Click a type in the table first.");
+			return;
+		}
+		String name = lab.getType(row).getName();
+		if (lab.removeTypeAt(row)) {
+			typesChanged();
+			save("Removed " + name + ".");
+		} else {
+			status.setText("Equipment still uses " + name + ". Remove or change that equipment first.");
+		}
+	}
