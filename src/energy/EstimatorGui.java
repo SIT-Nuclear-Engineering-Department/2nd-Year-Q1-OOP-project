@@ -422,3 +422,29 @@ public class EstimatorGui extends JFrame {
 		dataChanged();
 		clearForm();
 	}
+
+	/** Choosing a type fills in its usual power, which the user can still change. */
+	private void useDefaultPower() {
+		EquipmentType type = (EquipmentType) typeBox.getSelectedItem();
+		if (type != null) {
+			powerField.setText(String.valueOf(type.getDefaultPower()));
+		}
+	}
+
+	private void addRecord() {
+		if (lab.getTypeCount() == 0) {
+			status.setText("Register an equipment type first.");
+			return;
+		}
+		if (lab.isFull()) {
+			status.setText("The equipment list is full (" + lab.getCapacity() + " records).");
+			return;
+		}
+		Equipment item = readForm(-1);
+		if (item != null) {
+			lab.add(item);
+			dataChanged();
+			clearForm();
+			save("Added " + item.getName() + ".");
+		}
+	}
