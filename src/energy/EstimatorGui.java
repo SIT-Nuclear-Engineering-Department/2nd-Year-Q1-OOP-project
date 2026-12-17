@@ -399,3 +399,26 @@ public class EstimatorGui extends JFrame {
 		}
 		return null;
 	}
+
+	private void fillTypeForm() {
+		int row = typeTable.getSelectedRow();
+		if (row >= 0 && row < lab.getTypeCount()) {
+			typeNameField.setText(lab.getType(row).getName());
+			typePowerField.setText(String.valueOf(lab.getType(row).getDefaultPower()));
+		}
+	}
+
+	/** Redraws the type table, the drop-down list and the tables that show type names. */
+	private void typesChanged() {
+		typeModel.setRowCount(0);
+		typeBox.removeAllItems();
+		for (int i = 0; i < lab.getTypeCount(); i++) {
+			EquipmentType type = lab.getType(i);
+			typeModel.addRow(new Object[] { type.getName(), type.getDefaultPower() });
+			typeBox.addItem(type);
+		}
+		typeNameField.setText("");
+		typePowerField.setText("");
+		dataChanged();
+		clearForm();
+	}
