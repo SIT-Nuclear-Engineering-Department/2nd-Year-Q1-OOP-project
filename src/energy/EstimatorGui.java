@@ -234,3 +234,62 @@ public class EstimatorGui extends JFrame {
 		panel.add(new JScrollPane(typeTable), BorderLayout.CENTER);
 		return panel;
 	}
+
+	private JPanel buildEquipmentTab() {
+		JPanel form = new JPanel(new GridLayout(2, 7, 8, 4));
+		form.add(new JLabel("Type"));
+		form.add(new JLabel("ID"));
+		form.add(new JLabel("Name"));
+		form.add(new JLabel("Power (W) each"));
+		form.add(new JLabel("Quantity"));
+		form.add(new JLabel("Hours per day"));
+		form.add(new JLabel("Usage (%)"));
+		form.add(typeBox);
+		form.add(idField);
+		form.add(nameField);
+		form.add(powerField);
+		form.add(quantityField);
+		form.add(hoursField);
+		form.add(usageField);
+
+		JButton addButton = new JButton("Add");
+		JButton updateButton = new JButton("Update selected");
+		JButton removeButton = new JButton("Remove selected");
+		JButton clearButton = new JButton("Clear form");
+		JButton searchButton = new JButton("Search");
+		addButton.addActionListener(e -> addRecord());
+		updateButton.addActionListener(e -> updateRecord());
+		removeButton.addActionListener(e -> removeRecord());
+		clearButton.addActionListener(e -> clearForm());
+		searchButton.addActionListener(e -> search());
+		searchField.addActionListener(e -> search());
+		typeBox.addActionListener(e -> useDefaultPower());
+
+		JPanel buttons = new JPanel(new FlowLayout(FlowLayout.LEFT));
+		buttons.add(addButton);
+		buttons.add(updateButton);
+		buttons.add(removeButton);
+		buttons.add(clearButton);
+
+		JPanel searchRow = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+		searchRow.add(new JLabel("Find:"));
+		searchRow.add(searchField);
+		searchRow.add(searchButton);
+
+		JPanel actions = new JPanel(new BorderLayout());
+		actions.add(buttons, BorderLayout.WEST);
+		actions.add(searchRow, BorderLayout.EAST);
+
+		JPanel top = new JPanel(new BorderLayout(0, 6));
+		top.add(form, BorderLayout.NORTH);
+		top.add(actions, BorderLayout.SOUTH);
+
+		equipmentTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+		equipmentTable.getSelectionModel().addListSelectionListener(e -> fillForm());
+
+		JPanel panel = new JPanel(new BorderLayout(0, 8));
+		panel.setBorder(BorderFactory.createEmptyBorder(10, 10, 0, 10));
+		panel.add(top, BorderLayout.NORTH);
+		panel.add(new JScrollPane(equipmentTable), BorderLayout.CENTER);
+		return panel;
+	}
