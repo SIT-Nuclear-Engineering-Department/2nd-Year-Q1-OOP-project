@@ -382,3 +382,20 @@ public class EstimatorGui extends JFrame {
 			status.setText("Equipment still uses " + name + ". Remove or change that equipment first.");
 		}
 	}
+
+	/** editingRow is the row being updated, or -1 when registering. */
+	private EquipmentType readTypeForm(int editingRow) {
+		EquipmentType type = new EquipmentType();
+		int same = lab.indexOfType(typeNameField.getText());
+
+		if (!type.setName(typeNameField.getText())) {
+			status.setText("The type name cannot be empty.");
+		} else if (same >= 0 && same != editingRow) {
+			status.setText("That type is already registered.");
+		} else if (!type.setDefaultPower(parseNumber(typePowerField))) {
+			status.setText("Power must be a number above 0 and at most 100000 W.");
+		} else {
+			return type;
+		}
+		return null;
+	}
