@@ -659,3 +659,11 @@ public class EstimatorGui extends JFrame {
 			}
 		};
 	}
+
+	public static void main(String[] args) {
+		SwingUtilities.invokeLater(() -> {
+			Theme.apply();
+			new EstimatorGui().setVisible(true);
+		});
+	}
+}
