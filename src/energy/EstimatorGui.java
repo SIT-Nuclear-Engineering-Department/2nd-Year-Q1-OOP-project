@@ -596,3 +596,27 @@ public class EstimatorGui extends JFrame {
 		boolean saved = new ReportExporter(calculator).writeCsv(lab, file);
 		status.setText(saved ? "Report saved to " + file.getAbsolutePath() : "The file could not be saved.");
 	}
+
+	private void addReportRow(String label, double daily) {
+		double monthly = calculator.monthlyEnergy(daily);
+		double yearly = calculator.yearlyEnergy(daily);
+		reportModel.addRow(new Object[] { label, String.format("%.1f", calculator.share(lab, daily)), format(daily), format(calculator.cost(daily)), format(monthly),
+				format(calculator.cost(monthly)), format(yearly), format(calculator.cost(yearly)) });
+	}
+
+	private String format(double value) {
+		return String.format("%,.2f", value);
+	}
+
+	/** Redraws the equipment table and clears the old report, which is now out of date. */
+	private void dataChanged() {
+		equipmentModel.setRowCount(0);
+		for (int i = 0; i < lab.getCount(); i++) {
+			Equipment item = lab.getEquipment(i);
+			equipmentModel.addRow(new Object[] { item.getId(), item.getType().getName(), item.getName(), item.getPowerRating(),
+					item.getQuantity(), item.getHoursPerDay(), item.getUsageFactor() });
+		}
+		reportModel.setRowCount(0);
+		reportHeading.setText(" ");
+		summaryArea.setText("");
+	}
