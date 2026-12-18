@@ -620,3 +620,18 @@ public class EstimatorGui extends JFrame {
 		reportHeading.setText(" ");
 		summaryArea.setText("");
 	}
+
+	private void fillForm() {
+		int row = equipmentTable.getSelectedRow();
+		if (row < 0 || row >= lab.getCount()) {
+			return;
+		}
+		Equipment item = lab.getEquipment(row);
+		typeBox.setSelectedItem(item.getType()); // first, so the record's own power wins
+		idField.setText(item.getId());
+		nameField.setText(item.getName());
+		powerField.setText(String.valueOf(item.getPowerRating()));
+		quantityField.setText(String.valueOf(item.getQuantity()));
+		hoursField.setText(String.valueOf(item.getHoursPerDay()));
+		usageField.setText(String.valueOf(item.getUsageFactor()));
+	}
