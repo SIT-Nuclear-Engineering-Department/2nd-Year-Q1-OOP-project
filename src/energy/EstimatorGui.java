@@ -635,3 +635,27 @@ public class EstimatorGui extends JFrame {
 		hoursField.setText(String.valueOf(item.getHoursPerDay()));
 		usageField.setText(String.valueOf(item.getUsageFactor()));
 	}
+
+	private void clearForm() {
+		equipmentTable.clearSelection();
+		idField.setText("");
+		nameField.setText("");
+		useDefaultPower();
+		if (typeBox.getItemCount() == 0) {
+			powerField.setText("");
+		}
+		quantityField.setText("");
+		hoursField.setText("");
+		usageField.setText("100");
+	}
+
+	private static DefaultTableModel readOnlyModel(String... columns) {
+		return new DefaultTableModel(columns, 0) {
+			private static final long serialVersionUID = 1L;
+
+			@Override
+			public boolean isCellEditable(int row, int column) {
+				return false;
+			}
+		};
+	}
