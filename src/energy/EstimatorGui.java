@@ -547,3 +547,33 @@ public class EstimatorGui extends JFrame {
 		equipmentTable.clearSelection();
 		status.setText("No matching record.");
 	}
+
+	private void generateReport() {
+		reportModel.setRowCount(0);
+		if (!lab.getSettings().isComplete()) {
+			status.setText("Save the settings first.");
+		} else if (lab.getCount() == 0) {
+			status.setText("Add some equipment first.");
+		} else {
+			for (int t = 0; t < lab.getTypeCount(); t++) {
+				EquipmentType type = lab.getType(t);
+				if (!lab.isTypeInUse(type)) {
+					continue;
+				}
+				for (int i = 0; i < lab.getCount(); i++) {
+					Equipment item = lab.getEquipment(i);
+					if (item.getType() == type) {
+						addReportRow(item.getName() + " (" + item.getId() + ")", calculator.dailyEnergy(item));
+					}
+				}
+				addReportRow("Subtotal: " + type.getName(), calculator.typeDailyEnergy(lab, type));
+			}
+			addReportRow("TOTAL", calculator.totalDailyEnergy(lab));
+			Settings settings = lab.getSettings();
+			summaryArea.setText(calculator.summary(lab));
+			summaryArea.setCaretPosition(0);
+			reportHeading.setText(String.format("%s: rate ETB %,.2f per kWh, %d days per month", settings.getLabName(),
+					settings.getRatePerKwh(), settings.getDaysPerMonth()));
+			status.setText("Report for " + lab.getSettings().getLabName() + " generated.");
+		}
+	}
