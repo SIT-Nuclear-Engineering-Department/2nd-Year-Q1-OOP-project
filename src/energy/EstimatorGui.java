@@ -513,3 +513,21 @@ public class EstimatorGui extends JFrame {
 		}
 		return null;
 	}
+
+	/** Returns -1, which every setter rejects, when the text is not a number. */
+	private double parseNumber(JTextField field) {
+		try {
+			double value = Double.parseDouble(field.getText().trim());
+			return Double.isFinite(value) ? value : -1;
+		} catch (NumberFormatException e) {
+			return -1;
+		}
+	}
+
+	private int parseWholeNumber(JTextField field) {
+		try {
+			return Integer.parseInt(field.getText().trim());
+		} catch (NumberFormatException e) {
+			return -1;
+		}
+	}
