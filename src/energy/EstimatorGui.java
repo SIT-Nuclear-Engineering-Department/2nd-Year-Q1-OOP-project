@@ -531,3 +531,19 @@ public class EstimatorGui extends JFrame {
 			return -1;
 		}
 	}
+
+	private void search() {
+		String term = searchField.getText().trim();
+		for (int i = 0; i < lab.getCount(); i++) {
+			Equipment item = lab.getEquipment(i);
+			if (item.getId().equalsIgnoreCase(term) || item.getName().equalsIgnoreCase(term)
+					|| item.getType().getName().equalsIgnoreCase(term)) {
+				equipmentTable.setRowSelectionInterval(i, i);
+				equipmentTable.scrollRectToVisible(equipmentTable.getCellRect(i, 0, true));
+				status.setText("Found " + item.getName() + ".");
+				return;
+			}
+		}
+		equipmentTable.clearSelection();
+		status.setText("No matching record.");
+	}
