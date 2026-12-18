@@ -448,3 +448,25 @@ public class EstimatorGui extends JFrame {
 			save("Added " + item.getName() + ".");
 		}
 	}
+
+	private void updateRecord() {
+		int row = equipmentTable.getSelectedRow();
+		if (row < 0) {
+			status.setText("Click a record in the table first.");
+			return;
+		}
+		Equipment changed = readForm(row);
+		if (changed != null) {
+			Equipment item = lab.getEquipment(row);
+			item.setId(changed.getId());
+			item.setType(changed.getType());
+			item.setName(changed.getName());
+			item.setPowerRating(changed.getPowerRating());
+			item.setQuantity(changed.getQuantity());
+			item.setHoursPerDay(changed.getHoursPerDay());
+			item.setUsageFactor(changed.getUsageFactor());
+			dataChanged();
+			equipmentTable.setRowSelectionInterval(row, row);
+			save("Updated " + item.getName() + ".");
+		}
+	}
