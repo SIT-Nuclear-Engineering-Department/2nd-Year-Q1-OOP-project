@@ -470,3 +470,46 @@ public class EstimatorGui extends JFrame {
 			save("Updated " + item.getName() + ".");
 		}
 	}
+
+	private void removeRecord() {
+		int row = equipmentTable.getSelectedRow();
+		if (row < 0) {
+			status.setText("Click a record in the table first.");
+			return;
+		}
+		String name = lab.getEquipment(row).getName();
+		lab.removeAt(row);
+		dataChanged();
+		clearForm();
+		save("Removed " + name + ".");
+	}
+
+	/**
+	 * Builds a record from the form. Returns null and shows why if a value is wrong.
+	 * editingRow is the row being updated, or -1 when adding.
+	 */
+	private Equipment readForm(int editingRow) {
+		Equipment item = new Equipment();
+		int sameId = lab.indexOfId(idField.getText());
+
+		if (!item.setType((EquipmentType) typeBox.getSelectedItem())) {
+			status.setText("Choose an equipment type.");
+		} else if (!item.setId(idField.getText())) {
+			status.setText("The ID cannot be empty.");
+		} else if (sameId >= 0 && sameId != editingRow) {
+			status.setText("That ID is already used.");
+		} else if (!item.setName(nameField.getText())) {
+			status.setText("The name cannot be empty.");
+		} else if (!item.setPowerRating(parseNumber(powerField))) {
+			status.setText("Power must be a number above 0 and at most 100000 W.");
+		} else if (!item.setQuantity(parseWholeNumber(quantityField))) {
+			status.setText("Quantity must be a whole number from 1 to 10000.");
+		} else if (!item.setHoursPerDay(parseNumber(hoursField))) {
+			status.setText("Hours must be a number above 0 and at most 24.");
+		} else if (!item.setUsageFactor(parseNumber(usageField))) {
+			status.setText("Usage must be a number above 0 and at most 100.");
+		} else {
+			return item;
+		}
+		return null;
+	}
