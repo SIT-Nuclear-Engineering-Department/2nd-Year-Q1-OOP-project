@@ -577,3 +577,22 @@ public class EstimatorGui extends JFrame {
 			status.setText("Report for " + lab.getSettings().getLabName() + " generated.");
 		}
 	}
+
+	private void exportCsv() {
+		if (reportModel.getRowCount() == 0) {
+			status.setText("Generate the report first.");
+			return;
+		}
+		JFileChooser chooser = new JFileChooser();
+		chooser.setSelectedFile(new File("energy-report.csv"));
+		if (chooser.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) {
+			return;
+		}
+		File file = chooser.getSelectedFile();
+		if (file.exists() && JOptionPane.showConfirmDialog(this, "Replace " + file.getName() + "?", "Export CSV",
+				JOptionPane.YES_NO_OPTION) != JOptionPane.YES_OPTION) {
+			return;
+		}
+		boolean saved = new ReportExporter(calculator).writeCsv(lab, file);
+		status.setText(saved ? "Report saved to " + file.getAbsolutePath() : "The file could not be saved.");
+	}
